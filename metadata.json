@@ -1,0 +1,6 @@
+{
+  "name": "Oman Medical Fees Dashboard",
+  "description": "داشبورد تفاعلي للاستعلام عن رسوم الخدمات العلاجية بوزارة الصحة في سلطنة عمان طبقاً للائحة القرار الوزاري رقم 2023/126، متضمناً العمليات، الإجراءات، الأشعة، والمختبر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
