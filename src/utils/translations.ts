@@ -23,8 +23,11 @@ export const translations = {
     estimatedTotal: 'الإجمالي التقديري:',
     insert: 'إدراج',
 
-    // pages:
+    // Pages and Theme:
+    themeToggleDark: 'الوضع الداكن',
+    themeToggleLight: 'الوضع المضيء',
     overviewTab: 'الرئيسية وملخص اللائحة',
+    annexesTab: 'مستكشف ملاحق القرار الـ12',
     operationsTab: 'العمليات الجراحية',
     proceduresTab: 'الإجراءات الطبية الأخرى',
     radiologyTab: 'الأشعة والتصوير الطبي',
@@ -191,7 +194,18 @@ export const translations = {
     breakdownAnesthesia: 'رسوم التخدير المقابلة (المادة 25):',
     breakdownAnesthesiaSub: 'تطبيق التقييد التلقائي للحد الأدنى (بحد أدنى 100 ر.ع للعملية)',
     breakdownOthers: 'باقي الإجراءات المتضمنة (الفحوصات والأشعة والمختبر):',
-    breakdownGrandTotal: 'إجمالي التكلفة التقديرية بالكامل:'
+    breakdownGrandTotal: 'إجمالي التكلفة التقديرية بالكامل:',
+
+    // Exemption Helper:
+    exemptionHelperTitle: 'مساعد الإعفاءات التنظيمي الذكي (المواد 7، 8، 9)',
+    exemptionHelperSub: 'استعلم فوراً عن فئات الإعفاء الوطني والرعاية الاجتماعية والتشخيصات المعفاة بموجب نصوص مواد القرار الوزاري لوزارة الصحة العمانية لربط الرعاية بالعدالة الاجتماعية والمجتمعية.',
+    exemptionSelectLabel: 'اختر حالتك الاجتماعية أو الطبية الحالية للاستعلام عن التغطية:',
+    exemptionSelectPlaceholder: '-- اختر فئة الضمان أو الحالة الطبية للاستكشاف --',
+    exemptionLegalArticle: 'المستند والقرار التنظيمي:',
+    exemptionLevelLabel: 'درجة وحالة الإعفاء المعتمدة:',
+    exemptionLawDescLabel: 'البيان القانوني والتنظيمي للقرار:',
+    exemptionCoveredTitle: 'الخدمات الحيوية والتشخيصية المشمولة بالإعفاء الصريح:',
+    exemptionDisclaimer: 'ملاحظة قانونية: يستند هذا الاستعلام التفاعلي للقرارات الرسمية الوزارية 126/2023 الصادرة من وزارة الصحة العمانية لتنظيم رسوم الخدمات العلاجية وحماية الفئات المستحقة.'
   },
   en: {
     dir: 'ltr',
@@ -212,8 +226,11 @@ export const translations = {
     estimatedTotal: 'Estimated Total:',
     insert: 'Insert',
 
-    // pages:
+    // Pages and Theme:
+    themeToggleDark: 'Dark Mode',
+    themeToggleLight: 'Light Mode',
     overviewTab: 'MOH Overview & Stay Rates',
+    annexesTab: 'Twelve Annexes Explorer',
     operationsTab: 'Surgical Operations',
     proceduresTab: 'Clinical Procedures',
     radiologyTab: 'Radiology & Imaging',
@@ -380,6 +397,17 @@ export const translations = {
     breakdownAnesthesia: 'Anesthesiology Surcharge (Article 25):',
     breakdownAnesthesiaSub: 'Automatic safety floor filter applied (min 100 OMR per operation)',
     breakdownOthers: 'Diagnostics, Pathology & Imaging Total:',
-    breakdownGrandTotal: 'Final Estimated Total Cost:'
+    breakdownGrandTotal: 'Final Estimated Total Cost:',
+
+    // Exemption Helper:
+    exemptionHelperTitle: 'Regulatory Exemption Assistant (Articles 7, 8, 9)',
+    exemptionHelperSub: 'Instantly query national healthcare exemptions, social welfare benefit statuses, and list of cost-free treatments under Articles 7, 8, and 9 of the Ministerial Decision.',
+    exemptionSelectLabel: 'Select your social welfare or clinical status to inspect coverage:',
+    exemptionSelectPlaceholder: '-- Choose a social security or clinical category to explore --',
+    exemptionLegalArticle: 'Official Regulatory Reference:',
+    exemptionLevelLabel: 'Active Exemption Level:',
+    exemptionLawDescLabel: 'Official Ministerial Legal Statement:',
+    exemptionCoveredTitle: 'Exempted Treatment & Diagnostic Services:',
+    exemptionDisclaimer: 'Legal Notice: This interactive system references the official Sultanate of Oman health directives, ensuring premium quality care aligned with national social welfare policies.'
   }
 } as const;

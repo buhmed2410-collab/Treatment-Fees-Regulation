@@ -17,10 +17,14 @@ import {
   X,
   ShieldCheck,
   Heart,
-  Languages
+  Languages,
+  BookOpen,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 import DashboardOverview from './components/DashboardOverview';
+import AnnexVisualGrid from './components/AnnexVisualGrid';
 import SurgicalSearch from './components/SurgicalSearch';
 import ProceduresSearch from './components/ProceduresSearch';
 import RadiologySearch from './components/RadiologySearch';
@@ -30,7 +34,7 @@ import CostCalculator from './components/CostCalculator';
 import { MedicalItem, CartItem, PatientEligibility, HospitalLevel } from './types';
 import { translations } from './utils/translations';
 
-type ActivePage = 'overview' | 'operations' | 'procedures' | 'radiology' | 'laboratory' | 'calculator';
+type ActivePage = 'overview' | 'annexes' | 'operations' | 'procedures' | 'radiology' | 'laboratory' | 'calculator';
 
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>('overview');
@@ -46,7 +50,18 @@ export default function App() {
     () => (localStorage.getItem('lang') as 'ar' | 'en') || 'ar'
   );
 
+  // Theme state: defaults to 'light', cached in localStorage
+  const [theme, setTheme] = useState<'light' | 'dark'>(
+    () => (localStorage.getItem('theme') as 'light' | 'dark') || 'light'
+  );
+
   const t = translations[lang];
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(nextTheme);
+    localStorage.setItem('theme', nextTheme);
+  };
 
   // Multi-cart handlers
   const handleAddToCart = (item: MedicalItem, type: 'operation' | 'procedure' | 'radiology' | 'laboratory') => {
@@ -80,6 +95,7 @@ export default function App() {
   // Nav definition
   const sidebarItems = [
     { id: 'overview' as ActivePage, label: t.overviewTab, labelEn: 'Overview & Registration', icon: LayoutDashboard },
+    { id: 'annexes' as ActivePage, label: t.annexesTab, labelEn: 'Twelve Annexes Explorer', icon: BookOpen },
     { id: 'operations' as ActivePage, label: t.operationsTab, labelEn: 'Surgical Operations', icon: HeartPulse },
     { id: 'procedures' as ActivePage, label: t.proceduresTab, labelEn: 'Clinical Procedures', icon: Activity },
     { id: 'radiology' as ActivePage, label: t.radiologyTab, labelEn: 'Radiology & Imaging', icon: Compass },
@@ -88,36 +104,54 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50/50 flex flex-col font-sans" dir={t.dir}>
+    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-300 ${theme === 'dark' ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50/50 text-slate-800'}`} dir={t.dir}>
       
       {/* Top Navigation Bar / Header - Fixed */}
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md print:hidden">
+      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md print:hidden">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-teal-600 p-2 text-white shadow-md shadow-teal-600/20">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-black text-slate-900 leading-none flex items-center gap-1.5">
+              <div className="text-sm font-black text-slate-900 dark:text-white leading-none flex items-center gap-1.5">
                 {t.brand}
               </div>
-              <div className="text-[10px] text-slate-400 font-bold mt-1">{t.brandSub}</div>
+              <div className="text-[10px] text-slate-400 dark:text-slate-400 font-bold mt-1">{t.brandSub}</div>
             </div>
           </div>
 
-          {/* Quick Stats or Cart Badge on Top right for Mobile */}
+          {/* Quick Stats or Cart Badge on Top right for Mobile & Desktop */}
           <div className="flex items-center gap-2">
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-teal-500 hover:text-teal-650 transition-all shadow-sm outline-none cursor-pointer"
+              className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-teal-500 hover:text-teal-600 transition-all shadow-sm outline-none cursor-pointer"
             >
               <Languages className="h-4 w-4 text-teal-600" />
               <span>{t.langName}</span>
             </button>
 
             <button
+              onClick={toggleTheme}
+              className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-teal-500 hover:text-teal-650 transition-all shadow-sm outline-none cursor-pointer"
+              title={theme === 'light' ? t.themeToggleDark : t.themeToggleLight}
+            >
+              {theme === 'light' ? (
+                <>
+                  <Moon className="h-4 w-4 text-slate-500" />
+                  <span className="hidden sm:inline">{t.themeToggleDark}</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="h-4 w-4 text-amber-500" />
+                  <span className="hidden sm:inline">{t.themeToggleLight}</span>
+                </>
+              )}
+            </button>
+
+            <button
               onClick={() => setActivePage('calculator')}
-              className="relative rounded-xl border border-slate-200 bg-white p-2.5 hover:border-teal-500 hover:text-teal-600 transition-all outline-none md:hidden"
+              className="relative rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2.5 hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500 dark:hover:text-teal-450 transition-all outline-none md:hidden"
             >
               <Calculator className="h-4.5 w-4.5" />
               {cart.length > 0 && (
@@ -130,7 +164,7 @@ export default function App() {
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-xl border border-slate-200 bg-white p-2.5 hover:border-teal-500 hover:text-teal-600 transition-all outline-none md:hidden"
+              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2.5 hover:border-teal-500 hover:text-teal-600 dark:hover:border-teal-500 dark:hover:text-teal-450 transition-all outline-none md:hidden"
             >
               {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
@@ -143,8 +177,8 @@ export default function App() {
         
         {/* Sidebar Navigation - Left on LTR, Right on LTR but here we are RTL */}
         <aside className="hidden md:block w-72 shrink-0 space-y-2 print:hidden">
-          <div className="sticky top-24 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm space-y-1">
-            <div className={`px-3 py-2 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-slate-50 pb-2 mb-2 ${lang === 'en' ? 'text-left' : 'text-right'}`}>
+          <div className="sticky top-24 rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-1">
+            <div className={`px-3 py-2 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest border-b border-slate-50 dark:border-slate-800 pb-2 mb-2 ${lang === 'en' ? 'text-left' : 'text-right'}`}>
               {t.sidebarTitle}
             </div>
             {sidebarItems.map((item) => {
@@ -161,14 +195,14 @@ export default function App() {
                   className={`w-full rounded-2xl px-4 py-3 flex items-center justify-between transition-all outline-none ${lang === 'en' ? 'text-left' : 'text-right'} ${
                     isActive
                       ? 'bg-teal-600 text-white font-extrabold shadow-md shadow-teal-600/10'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white font-semibold'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    <Icon className={`h-4.5 w-4.5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400 dark:text-slate-500'}`} />
                     <div className="leading-tight">
                       <div className="text-xs">{item.label}</div>
-                      <div className={`text-[9px] font-mono leading-none mt-0.5 ${isActive ? 'text-teal-100' : 'text-slate-400'}`}>
+                      <div className={`text-[9px] font-mono leading-none mt-0.5 ${isActive ? 'text-teal-100' : 'text-slate-400 dark:text-slate-500'}`}>
                         {itemEnShort(item.labelEn)}
                       </div>
                     </div>
@@ -193,7 +227,7 @@ export default function App() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="md:hidden bg-white border-b border-slate-200 p-4 space-y-1 shadow-md fixed top-16 left-0 w-full z-30"
+              className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-850 p-4 space-y-1 shadow-md fixed top-16 left-0 w-full z-30"
             >
               {sidebarItems.map((item) => {
                 const Icon = item.icon;
@@ -209,11 +243,11 @@ export default function App() {
                     className={`w-full rounded-xl px-4 py-2.5 flex items-center justify-between transition-colors outline-none ${lang === 'en' ? 'text-left' : 'text-right'} ${
                       isActive
                         ? 'bg-teal-600 text-white font-extrabold'
-                        : 'text-slate-600 hover:bg-slate-50'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className="h-4.5 w-4.5 text-slate-400" />
+                      <Icon className="h-4.5 w-4.5 text-slate-400 dark:text-slate-500" />
                       <div className="text-xs">{item.label}</div>
                     </div>
                     {item.badge !== undefined && item.badge > 0 && (
@@ -240,6 +274,8 @@ export default function App() {
               className="w-full"
             >
               {activePage === 'overview' && <DashboardOverview lang={lang} />}
+
+              {activePage === 'annexes' && <AnnexVisualGrid lang={lang} />}
               
               {activePage === 'operations' && (
                 <SurgicalSearch 
@@ -293,10 +329,10 @@ export default function App() {
       </div>
 
       {/* Footer Line */}
-      <footer className="w-full border-t border-slate-100 bg-white py-6 mt-12 text-center text-xs text-slate-400 print:hidden">
+      <footer className="w-full border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-6 mt-12 text-center text-xs text-slate-400 dark:text-slate-500 print:hidden transition-colors">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>{t.generalApp}</p>
-          <p className="flex items-center gap-1 font-semibold text-slate-500">
+          <p className="flex items-center gap-1 font-semibold text-slate-500 dark:text-slate-400">
             {t.madeWithLove}
             <Heart className="h-3.5 w-3.5 text-rose-500 fill-rose-500" />
           </p>

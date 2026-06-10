@@ -4,3 +4,252 @@
 @theme {
   --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
+
+@variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   Intelligent Dark Mode Overrides
+   ========================================= */
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Base Body and Wrapper Settings */
+.dark,
+.dark .min-h-screen {
+  background-color: #030712 !important; /* bg-slate-950 */
+  color: #f3f4f6 !important; /* text-slate-150 */
+}
+
+/* Card & Sidebar Containers */
+.dark .bg-white {
+  background-color: #0d121f !important; /* Premium dark navy/slate dashboard card background */
+}
+
+/* Shaded secondary backgrounds */
+.dark .bg-slate-50,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/40,
+.dark .bg-slate-50\/30,
+.dark .bg-slate-50\/20,
+.dark .bg-slate-50\/10,
+.dark .bg-slate-100 {
+  background-color: #161e2e !important; /* Subtle inner highlight card */
+}
+
+/* Hover background states */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/50:hover,
+.dark .hover\:bg-slate-50\/40:hover {
+  background-color: #1e283b !important;
+}
+
+/* Border overrides */
+.dark .border,
+.dark .border-slate-50,
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/60,
+.dark .border-slate-300 {
+  border-color: #1e293b !important; /* dark slate border */
+}
+
+/* Divider lines in tables and list-groups */
+.dark .divide-slate-50,
+.dark .divide-slate-100,
+.dark .divide-slate-200,
+.dark .divide-y {
+  border-color: #1e293b !important;
+}
+
+/* Primary/High-contrast Typography */
+.dark .text-slate-900,
+.dark .text-slate-950,
+.dark .text-slate-800,
+.dark .text-slate-805,
+.dark .text-slate-705,
+.dark .text-slate-750,
+.dark .text-slate-850,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  color: #f8fafc !important; /* Crisp light white-gray */
+}
+
+/* Secondary & Muted Typography */
+.dark .text-slate-600,
+.dark .text-slate-700,
+.dark .text-slate-650 {
+  color: #cbd5e1 !important; /* Warm light gray */
+}
+
+.dark .text-slate-400,
+.dark .text-slate-500,
+.dark .text-slate-550 {
+  color: #94a3b8 !important; /* Medium slate gray */
+}
+
+/* Interactive elements, checkboxes, dropdown option backgrounds */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #070b13 !important;
+  color: #ffffff !important;
+  border-color: #1e293b !important;
+}
+
+.dark input:focus,
+.dark select:focus {
+  border-color: #14b8a6 !important; /* Teal accent */
+  background-color: #070b13 !important;
+}
+
+/* Option element specific handling to prevent browser style leakage */
+.dark select option {
+  background-color: #0d121f !important;
+  color: #ffffff !important;
+}
+
+/* Medical/Teal Badge Overrides */
+.dark .bg-teal-50,
+.dark .bg-teal-100,
+.dark .bg-teal-100\/75,
+.dark .bg-teal-50\/10,
+.dark .bg-teal-50\/20,
+.dark .bg-teal-50\/30,
+.dark .bg-teal-50\/40,
+.dark .bg-teal-50\/50 {
+  background-color: rgba(20, 184, 166, 0.15) !important;
+}
+
+.dark .text-teal-600,
+.dark .text-teal-700,
+.dark .text-teal-800,
+.dark .text-teal-905,
+.dark .text-teal-900,
+.dark .text-teal-955,
+.dark .text-teal-950,
+.dark .text-teal-950\/80,
+.dark .text-teal-600\/80,
+.dark .text-teal-605,
+.dark .text-teal-855,
+.dark .text-teal-850,
+.dark .group-hover\:text-teal-950:hover,
+.dark .group:hover .group-hover\:text-teal-950,
+.dark .group-hover\:text-teal-955:hover {
+  color: #2dd4bf !important; /* Glowing hospital teal */
+}
+
+.dark .border-teal-100,
+.dark .border-teal-150 {
+  border-color: rgba(45, 212, 191, 0.25) !important;
+}
+
+/* Social/Red Badge and Cart Items alert states */
+.dark .bg-rose-50,
+.dark .bg-rose-50\/10,
+.dark .bg-rose-55\/20,
+.dark .bg-rose-50\/20,
+.dark .bg-rose-50\/30,
+.dark .bg-rose-50\/40,
+.dark .bg-rose-50\/50 {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+}
+
+.dark .text-rose-500,
+.dark .text-rose-600,
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-rose-900,
+.dark .text-rose-605 {
+  color: #fb7185 !important; /* Premium readable rose/pink */
+}
+
+.dark .border-rose-100,
+.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+/* Indigo/Blue Information Overrides */
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/10,
+.dark .bg-indigo-50\/20,
+.dark .bg-indigo-55\/20,
+.dark .bg-indigo-50\/30,
+.dark .bg-indigo-50\/40,
+.dark .bg-indigo-50\/50 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+.dark .text-indigo-600,
+.dark .text-indigo-700,
+.dark .text-indigo-800 {
+  color: #818cf8 !important; /* Highly readable glowing indigo/indigo-400 */
+}
+
+/* Emerald/Green Success Color Overrides */
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/10,
+.dark .bg-emerald-50\/20,
+.dark .text-emerald-500,
+.dark .text-emerald-600,
+.dark .text-emerald-700,
+.dark .text-emerald-800 {
+  color: #34d399 !important; /* Highly readable emerald-400 */
+}
+
+/* Warning & Exemption Info Badges (Gold/Amber) */
+.dark .bg-amber-50,
+.dark .bg-amber-55\/20,
+.dark .bg-amber-50\/50,
+.dark .bg-amber-50\/30 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.dark .text-amber-800,
+.dark .text-amber-700,
+.dark .text-amber-600 {
+  color: #fcd34d !important;
+}
+
+.dark .border-amber-100,
+.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+/* Tables and data lists grid */
+.dark table thead tr {
+  background-color: #161e2e !important;
+  border-color: #1e293b !important;
+}
+
+.dark table tbody tr {
+  border-color: #1e293b !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Custom Scrollbars */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #030712;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+

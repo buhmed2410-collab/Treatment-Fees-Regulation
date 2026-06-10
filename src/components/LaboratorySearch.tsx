@@ -153,7 +153,8 @@ export default function LaboratorySearch({ onAddToCalculator, cart, lang = 'ar' 
           </div>
         ) : (
           <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
+            {/* Desktop Table View */}
+            <div className="hidden sm:block overflow-x-auto">
               <table className={`w-full text-xs ${lang === 'en' ? 'text-left' : 'text-right'}`}>
                 <thead>
                   <tr className="border-b border-slate-150 bg-slate-50 text-slate-600 font-semibold">
@@ -214,6 +215,64 @@ export default function LaboratorySearch({ onAddToCalculator, cart, lang = 'ar' 
                   })}
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile Cards View */}
+            <div className="sm:hidden divide-y divide-slate-100 bg-white">
+              {filteredLaboratory.map((lab) => {
+                const addedCount = cart.find(c => c.item.id === lab.id)?.quantity || 0;
+                const mohPrice = lab.price;
+
+                return (
+                  <div key={lab.id} className="p-4 flex flex-col gap-3">
+                    <div className="flex justify-between items-start gap-2">
+                      <div className={`space-y-1 ${lang === 'en' ? 'text-left' : 'text-right'}`}>
+                        <div className={`flex items-center gap-1.5 ${lang === 'en' ? 'justify-start' : 'justify-end'}`}>
+                          <span className="rounded bg-slate-100 text-slate-600 px-1.5 py-0.5 text-[9px] font-bold">
+                            {getLaboratoryCategoryLabel(lab.category || '', lang)}
+                          </span>
+                        </div>
+                        <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">
+                          {lang === 'ar' ? lab.nameAr : lab.nameEn}
+                        </h4>
+                        <p className="text-[10px] text-slate-400 font-mono leading-none">
+                          {lang === 'ar' ? lab.nameEn : lab.nameAr}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                      <div className={`space-y-0.5 ${lang === 'en' ? 'text-left' : 'text-right'}`}>
+                        <span className="text-[9px] text-slate-400 block font-medium">{lang === 'ar' ? 'سعر الخدمة لغير المستحقين' : 'Non-eligible fee'}</span>
+                        <span className="font-black text-slate-950 text-xs sm:text-sm">
+                          {mohPrice} {t.riyal}
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => onAddToCalculator(lab, 'laboratory')}
+                        className={`rounded-xl px-4 py-2 flex items-center justify-center gap-1.5 transition-all outline-none cursor-pointer ${
+                          addedCount > 0
+                            ? 'bg-teal-600 text-white hover:bg-teal-700 shadow-sm shadow-teal-600/10'
+                            : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {addedCount > 0 ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            <span className="text-xs font-black">{addedCount}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="h-3.5 w-3.5" />
+                            <span className="text-xs font-bold">{t.insert}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}

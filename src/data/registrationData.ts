@@ -210,6 +210,14 @@ export const additionalServiceFees: AdditionalServiceFee[] = [
     detailsEn: 'Includes accompanying medical crew escort'
   },
   {
+    nameAr: 'استخدام سيارة إسعاف مع تغطية طبية (أكثر من 200 كم)',
+    nameEn: 'Ambulance with Medical Escort (> 200 km)',
+    eligible: 0,
+    nonEligible: 200,
+    detailsAr: 'تتضمن طاقم طبي مرافق لمسافات طويلة',
+    detailsEn: 'Includes accompanying medical crew escort for long distance'
+  },
+  {
     nameAr: 'تقرير طبي بناء على طلب المريض',
     nameEn: 'Medical Report by patient request',
     eligible: 3,
